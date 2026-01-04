@@ -1,68 +1,209 @@
-// let nombre = "Sofía";
-// console.log(nombre);
+/*
+================================
+    VARIABLES EN JAVASCRIPT
+================================
 
-// const color = "azul";
+Las variables son contenedores donde almacenamos datos que podemos
+usar y modificar en nuestro programa. Es como tener cajas con etiquetas
+donde guardamos diferentes tipos de información.
+*/
 
-// console.log(color);
 
-// let saludo = "Hola mundo";
+/*
+=====================================
+    1. ¿QUÉ ES UNA VARIABLE?
+=====================================
+*/
 
-// esta es una variable de bloque
-if (true) {
-  let saludo = "Hola mundo";
-  console.log(saludo); // Funciona aquí
-}
+// Una variable es un espacio en la memoria donde guardamos un valor
+// Piensa en ella como una caja con una etiqueta
 
-// console.log(saludo); // Error: saludo no está definido aquí
-// Las Variables en JavaScript
+let miPrimeraVariable = "¡Hola mundo!";
+console.log("Mi primera variable contiene:", miPrimeraVariable);
 
-// En JavaScript, las variables se utilizan para almacenar datos que pueden ser utilizados y manipulados en el programa.
-// Hay tres formas principales de declarar variables: var, let y const.
+/*
+======================================
+    2. TIPOS DE DECLARACIONES
+======================================
 
-// 1. Declaración con `var`:
-// `var` tiene un alcance global o de función, y puede ser redeclarada y reasignada.
-var nombre = "Juan";
-console.log(nombre); // Juan
+En JavaScript moderno tenemos 3 formas de declarar variables:
+- let: para valores que pueden cambiar
+- const: para valores que NO cambian (constantes)
+- var: forma antigua (mejor evitar)
+*/
 
-var nombre = "Pedro"; // Redeclaración permitida
-console.log(nombre); // Pedro
+// EJEMPLOS CON LET
 
-// 2. Declaración con `let`:
-// `let` tiene un alcance de bloque y puede ser reasignada, pero no redeclarada en el mismo ámbito.
+// LET: podemos cambiar su valor después
+let nombre = "Ana";
+console.log("Nombre inicial:", nombre);
+
+nombre = "Carlos"; // Podemos cambiar el valor
+console.log("Nombre cambiado:", nombre);
+
 let edad = 25;
-console.log(edad); // 25
+console.log("Edad:", edad);
 
-edad = 30; // Reasignación permitida
-console.log(edad); // 30
+edad = edad + 1; // Podemos hacer operaciones
+console.log("Edad después de un año:", edad);
 
-// let edad = 35; // Error: no se puede redeclarar en el mismo ámbito
+// EJEMPLOS CON CONST
 
-// 3. Declaración con `const`:
-// `const` también tiene un alcance de bloque, pero no puede ser reasignada ni redeclarada.
-const pais = "México";
-console.log(pais); // México
+// CONST: el valor NO puede cambiar
+const pais = "España";
+console.log("País:", pais);
 
-// pais = "España"; // Error: no se puede reasignar una constante
-// const pais = "Argentina"; // Error: no se puede redeclarar
+const PI = 3.14159;
+console.log("El valor de PI es:", PI);
 
-// Alcance de bloque:
-// Las variables declaradas con `let` y `const` solo existen dentro del bloque donde se declaran.
+// Si intentas cambiar una const, obtienes un error:
+// pais = "Francia"; // ERROR: Esto daría error
+// PI = 3.14;        // ERROR: Esto también daría error
+
+/*
+=====================================
+    3. TIPOS DE DATOS BÁSICOS
+=====================================
+*/
+
+// TIPOS DE DATOS QUE PODEMOS GUARDAR:
+
+// Texto (String)
+const mensaje = "Esto es un texto";
+const otroMensaje = 'También podemos usar comillas simples';
+
+console.log("Texto 1:", mensaje);
+console.log("Texto 2:", otroMensaje);
+
+// Números (Number)
+const numeroEntero = 42;
+const numeroDecimal = 3.14;
+console.log("Número entero:", numeroEntero);
+console.log("Número decimal:", numeroDecimal);
+
+// Verdadero o falso (Boolean)
+const esEstudiante = true;
+const tieneDescuento = false;
+
+console.log("¿Es estudiante?", esEstudiante);
+console.log("¿Tiene descuento?", tieneDescuento);
+
+/*
+=====================================
+    4. ALCANCE DE LAS VARIABLES
+=====================================
+
+El "alcance" significa dónde puede ser usada una variable
+*/
+
+// ALCANCE DE LAS VARIABLES
+
+let colorFavorito = "azul"; // Esta variable existe en todo el archivo
+
 if (true) {
-  let mensaje = "Hola desde el bloque";
-  console.log(mensaje); // Funciona aquí
+    // Variables dentro de un bloque { }
+    let colorSecundario = "verde";
+    console.log("Dentro del bloque - Color favorito:", colorFavorito);
+    console.log("Dentro del bloque - Color secundario:", colorSecundario);
 }
-// console.log(mensaje); // Error: mensaje no está definido fuera del bloque
 
-// Hoisting:
-// Las variables declaradas con `var` se "elevan" al inicio de su ámbito, pero no se inicializan.
-// Las variables declaradas con `let` y `const` también se "elevan", pero no pueden ser utilizadas antes de su declaración.
-console.log(pruebaVar); // undefined (hoisting con `var`)
-var pruebaVar = "Esto es una prueba";
+console.log("Fuera del bloque - Color favorito:", colorFavorito);
+// console.log("Fuera del bloque - Color secundario:", colorSecundario);
+// ERROR: Esta línea daría error porque colorSecundario solo existe dentro del bloque
+/*=====================================
+    5. EJEMPLOS PRÁCTICOS
+=====================================
+*/
 
-// console.log(pruebaLet); // Error: no se puede acceder antes de la declaración
-let pruebaLet = "Esto es otra prueba";
+// Ejemplos prácticos usando variables
 
-// Buenas prácticas:
-// - Usa `const` de forma predeterminada para valores que no cambian.
-// - Usa `let` para valores que necesitas reasignar.
-// - Evita usar `var` en código moderno, ya que puede causar errores difíciles de depurar.
+// Calculadora simple
+const precio = 100;
+const descuento = 15; // 15%
+let precioFinal = precio - (precio * descuento / 100);
+console.log(`Precio original: ${precio}€`);  /* intenta correr esto en la consola */
+console.log(`Descuento: ${descuento}%`); /* intenta correr esto en la consola */
+console.log(`Precio final: ${precioFinal}€`); /* intenta correr esto en la consola */
+
+// Información personal
+const nombre_completo = "María García";
+let puntos = 0;
+
+console.log(`Jugador: ${nombre_completo}`);
+console.log(`Puntos iniciales: ${puntos}`);
+
+// Simulamos ganar puntos
+puntos = puntos + 50;
+console.log(`Puntos después de la primera partida: ${puntos}`);
+
+puntos += 25; // Forma corta de sumar
+console.log(`Puntos después de la segunda partida: ${puntos}`);
+
+// Trabajando con texto
+let saludo = "Hola";
+let destinatario = "mundo";
+let mensaje_completo = saludo + " " + destinatario + "!";
+
+console.log("Mensaje completo:", mensaje_completo);
+
+// Usando template literals (plantillas de texto)
+let mensajeModerno = `${saludo} ${destinatario}! ¿Cómo estás?`;
+console.log("Mensaje moderno:", mensajeModerno);
+
+/*
+=====================================
+    6. BUENAS PRÁCTICAS
+=====================================
+*/
+
+// Buenas prácticas al usar variables
+
+// RECOMENDADO:
+// - Usa const cuando el valor no vaya a cambiar
+// - Usa let cuando necesites cambiar el valor
+// - Usa nombres descriptivos para tus variables
+
+const TASA_IVA = 0.21;           // Constante con nombre descriptivo
+let cantidadProductos = 5;       // Variable que puede cambiar
+let precioSinIva = 50;          // Nombre que explica qué contiene
+
+// EVITAR:
+// - Nombres poco descriptivos
+// - let x = 10;                 // ¿Qué representa x?
+// - var miVariable = "algo";    // Mejor usar let o const
+
+let totalConIva = precioSinIva + (precioSinIva * TASA_IVA);
+console.log(`Productos: ${cantidadProductos}`);
+console.log(`Precio sin IVA: ${precioSinIva}€`);
+console.log(`Total con IVA: ${totalConIva}€`);
+
+console.log("\n=== FIN DE LA CLASE DE VARIABLES ===");
+
+/*
+=====================================
+    EJERCICIO PARA PRACTICAR
+=====================================
+
+Intenta crear tus propias variables:
+1. Tu nombre (usa const)
+2. Tu edad (usa let)
+3. Si eres estudiante (usa const con true/false)
+4. Calcula tu edad el próximo año
+5. Muestra todo en la consola
+
+Ejemplo de solución:
+*/
+
+console.log("\n--- Mi información personal ---");
+const miNombre = "Tu nombre aquí";
+let miEdad = 20;
+const soyEstudiante = true;
+
+miEdad = miEdad + 1; // Mi edad el próximo año
+
+console.log(`Me llamo: ${miNombre}`);
+console.log(`Mi edad actual: ${miEdad - 1} años`);
+console.log(`Mi edad el próximo año: ${miEdad} años`);
+console.log(`¿Soy estudiante? ${soyEstudiante}`);
+
+// ¡Ahora intenta crear tus propios ejemplos!
